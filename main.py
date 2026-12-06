@@ -90,20 +90,22 @@ def NG(br,h,pl,al,be,de):
  n+=1
  if n>B:raise Bud()
  if de==0:return QI(br,h,al,be)
- if not H(br,h):return -100000+pl
  k=(tuple(br),h)
- if k in T:
-  d,v=T[k]
-  if d>=de:return v
- ms=G(br,h);ms.sort(key=lambda x:(0 if len(x)>2 else 1))
- bst=-1000000
+ e=T.get(k)
+ if e and e[0]>=de:
+  d,v,f=e
+  if f==2 or (f==0 and v<=al) or (f==1 and v>=be):return v
+ ms=G(br,h)
+ if not ms:return -100000+pl
+ ms.sort(key=lambda x:(0 if len(x)>2 else 1))
+ bst=-1000000;a0=al
  for p in ms:
   nb,ns=A(br,h,p)
   v=-NG(nb,ns,pl+1,-be,-al,de-1)
   if v>bst:bst=v
   al=max(al,v)
   if al>=be:break
- T[k]=(de,bst)
+ T[k]=(de,bst,0 if bst<=a0 else 1 if bst>=be else 2)
  return bst
 def QI(br,h,al,be):
  global n
