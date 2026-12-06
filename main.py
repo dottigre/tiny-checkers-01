@@ -84,7 +84,7 @@ def sea(b,p,d,a,z):
  n+=1
  if n>=N:S=True;return ev(b,p)
  if d<1:return qs(b,p,a,z)
- k=(tuple(b),p);e=T.get(k);t=None
+ k=(tuple(b),p);e=T.get(k)
  if e:
   ed,v,f,t=e
   if ed>=d and (f==2 or f==0 and v<=a or f==1 and v>=z):return v
