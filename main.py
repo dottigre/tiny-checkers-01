@@ -50,14 +50,20 @@ def app(b,p,m):
  if abs(v)==1 and z//8 in (0,7):n[z]=2*(1 if v>0 else -1)
  return n
 def ev(b,p):
- s=0
+ s=0;mine=0;theirs=0;diff=0;total=0
  for i,v in enumerate(b):
-  if v:
-   r,c=divmod(i,8);k=abs(v)==2;q=150 if k else 100
-   if k:q+=14-abs(2*r-7)-abs(2*c-7)
-   else:q+=(r if v>0 else 7-r)*8+3-abs(c-3.5)+10*((v>0 and r==0)or(v<0 and r==7))
-   s+=(1 if v*p>0 else -1)*q
- return s+4*(len(moves(b,p))-len(moves(b,-p)))+6
+  if not v:continue
+  r,c=divmod(i,8);king=abs(v)==2;base=150 if king else 100;q=base
+  if king:q+=18-abs(2*r-7)-abs(2*c-7)
+  else:
+   q+=(7-r if v>0 else r)*10+3-abs(c-3.5)
+   if (v>0 and r==0)or(v<0 and r==7):q+=14
+  if v*p>0:mine+=q;diff+=base
+  else:theirs+=q;diff-=base;q=-q
+  s+=q;total+=1
+ s+=4*(len(moves(b,p))-len(moves(b,-p)))
+ if diff>0:s+=diff*(24-total)//100
+ return s+6
 N=40000;n=0;S=False;T={};K={}
 def qs(b,p,a,z):
  global n,S
@@ -107,8 +113,8 @@ def root(b,p,d,m,a,z,pm):
   if a>=z or S:break
  return best,q
 def choose(b,p,m):
- global n,S
- n=0;S=False;best=m[0];last=0
+ global n,S,N
+ N=9000;n=0;S=False;T.clear();best=m[0];last=0
  for d in range(1,33):
   a=-99999 if d==1 else last-60;z=99999 if d==1 else last+60
   v,q=root(b,p,d,m,a,z,best)
@@ -121,10 +127,9 @@ def choose(b,p,m):
 def main():
  g=post("/game",{});n=g.get("game")
  while 1:
-  if g.get("status") in ("done","finished","game_over"):break
-  ms=g.get("legal_moves",[])
-  if not ms:
-   post("/resign",{"game":n});break
-  b,p=parse(g["position"]);m=choose(b,p,ms)
-  g=post("/move",{"game":n,"move":m});n=g.get("game",n)
+  while g.get("status")=="your_move":
+   if not g.get("legal_moves"):break
+   b,p=parse(g["position"]);m=choose(b,p,g["legal_moves"]);g=post("/move",{"game":n,"move":m});n=g.get("game",n)
+  if g.get("status")=="done" or g.get("next_game") is None:break
+  g=post("/game",{});n=g.get("game")
 if __name__=="__main__":main()
