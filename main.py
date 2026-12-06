@@ -139,19 +139,14 @@ def BM(br,h):
   if n>B or de>18 or abs(bv)>99000:break
  return b
 def main():
- g=None
- while True:
-  if g is None:d=R("/game")
-  else:d=g
-  st=d.get("status")
-  if st!="your_move":break
-  pos=d.get("position");nm=d.get("legal_moves")
-  if not nm:break
-  br,h,nn=P(pos)
-  mv=BM(br,h)
-  if mv is None:break
-  d=R("/move",{"game":d.get("game"),"move":F(mv)});g=d
-  if st=="done" or d.get("next_game") is None:break
-  if d.get("status")=="your_move":continue
-  else:g=None
+ g=R("/game")
+ while 1:
+  while g.get("status")=="your_move" and g.get("legal_moves"):
+   br,h,_=P(g["position"])
+   mv=BM(br,h)
+   s=F(mv) if mv else g["legal_moves"][0]
+   if s not in g["legal_moves"]:s=g["legal_moves"][0]
+   g=R("/move",{"game":g.get("game"),"move":s})
+  if g.get("next_game") is None:break
+  g=R("/game")
 main()
