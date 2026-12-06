@@ -96,6 +96,7 @@ def NG(br,h,pl,al,be,de):
   if f==2 or (f==0 and v<=al) or (f==1 and v>=be):return v
  ms=G(br,h)
  if not ms:return -100000+pl
+ ms.sort(key=lambda x:(-len(x),x))
  bst=-1000000;a0=al
  for p in ms:
   nb,ns=A(br,h,p)
