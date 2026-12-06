@@ -136,7 +136,7 @@ def BM(br,h):
    if n>B:break
   if b is None:return None
   de+=1
-  if n>B:break
+  if n>B or de>18 or abs(bv)>99000:break
  return b
 def main():
  g=None
@@ -154,5 +154,4 @@ def main():
   if st=="done" or d.get("next_game") is None:break
   if d.get("status")=="your_move":continue
   else:g=None
-if __name__=="__main__":
- main()
+main()
