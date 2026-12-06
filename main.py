@@ -70,7 +70,6 @@ def A(br,h,p):
  if v==1 and r==7:nb[p[-1]]=3
  if v==2 and r==0:nb[p[-1]]=4
  return nb,("w" if h=="b" else "b")
-def H(br,h):return len(G(br,h))>0
 def EV(br,h):
  s=0
  for i in range(32):
@@ -97,7 +96,6 @@ def NG(br,h,pl,al,be,de):
   if f==2 or (f==0 and v<=al) or (f==1 and v>=be):return v
  ms=G(br,h)
  if not ms:return -100000+pl
- ms.sort(key=lambda x:(0 if len(x)>2 else 1))
  bst=-1000000;a0=al
  for p in ms:
   nb,ns=A(br,h,p)
