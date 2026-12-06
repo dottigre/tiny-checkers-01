@@ -1,7 +1,7 @@
 import os,sys,json,urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
 def R(u,p=None):
- q=U.Request(f"{E}{u}",data=json.dumps(p).encode() if p else None,headers={"Content-Type":"application/json"})
+ q=U.Request(f"{E}{u}",data=json.dumps(p or {}).encode(),headers={"Content-Type":"application/json"})
  try:
   with U.urlopen(q,timeout=10) as x:return json.loads(x.read())
  except Exception as e:
