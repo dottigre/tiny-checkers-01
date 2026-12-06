@@ -132,4 +132,5 @@ def main():
    b,p=parse(g["position"]);m=choose(b,p,g["legal_moves"]);g=post("/move",{"game":n,"move":m});n=g.get("game",n)
   if g.get("status")=="done" or g.get("next_game") is None:break
   g=post("/game",{});n=g.get("game")
-if __name__=="__main__":main()
+if __name__=="__main__":
+ main()
