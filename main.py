@@ -134,7 +134,7 @@ def BM(br,h):
 def main():
  g=None
  while True:
-  if g is None:d=R("/game")
+  if g is None:d=R("/game",{})
   else:d=g
   st=d.get("status")
   if st!="your_move":break
